@@ -20,3 +20,9 @@ def users():
     return{
         "users":["rohan","sohan"]
     }
+
+@app.get("/users/{user_id}")
+def get_users(user_id:int):
+    return{
+        "message":user_id
+    }
