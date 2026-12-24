@@ -7,22 +7,24 @@ app = FastAPI()
 def home():
     return {"message": "Welcome to FastAPI"}
 
-#About Route
-@app.get("/about")
-def about():
-    return{
-        "message":"This is about page"
-    }
-
-#users
+#optional parameter
 @app.get("/users")
-def users():
+def get_users(name:str=None):
     return{
-        "users":["rohan","sohan"]
+        "Name":name
     }
 
-@app.get("/users/{user_id}")
-def get_users(user_id:int):
+# default value
+@app.get("/products")
+def get_products(limit:int=10):
     return{
-        "message":user_id
+        "Limit":limit
+    }
+
+#multiple value
+@app.get("/items")
+def get_items(name:str=None,price:int=0):
+    return{
+        "name":name,
+        "price":price
     }
